@@ -1,42 +1,36 @@
 <!DOCTYPE html>
-<html lang="en" class="relative">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link
-      rel="apple-touch-icon"
-      sizes="180x180"
-      href="/assets/favicon_io/apple-touch-icon.png"
-    />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="32x32"
-      href="/assets/favicon_io/favicon-32x32.png"
-    />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="16x16"
-      href="/assets/favicon_io/favicon-16x16.png"
-    />
+    <title>Priyansh Shrivastava · Full-stack developer</title>
+    <meta name="description" content="Priyansh Shrivastava, full-stack developer. Currently building Traqco, ReelJar, Miraiko Studio and more." />
+    <meta property="og:title" content="Priyansh Shrivastava · Full-stack developer" />
+    <meta property="og:description" content="Full-stack developer and product builder. Here is what I'm building right now." />
+    <meta property="og:image" content="https://www.priyanshshrivastava.in/assets/1.jpg" />
+    <meta name="theme-color" content="#0f0f0d" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon_io/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon_io/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon_io/favicon-16x16.png" />
     <link rel="manifest" href="/assets/favicon_io/site.webmanifest" />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-      integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw=="
-      crossorigin="anonymous"
-      referrerpolicy="no-referrer"
-    />
-    <title>Priyansh Shrivastava</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Newsreader:opsz,wght@6..72,400&display=swap" rel="stylesheet" />
+    <!-- Apply the saved theme before paint so there is no flash. -->
+    <script>
+      try {
+        const t = localStorage.getItem("theme");
+        if (t === "light" || (!t && matchMedia("(prefers-color-scheme: light)").matches))
+          document.documentElement.classList.remove("dark");
+      } catch {}
+    </script>
   </head>
-  <body
-    class="bg-white dark:bg-black"
-    style="
-      background-image: url('https://www.transparenttextures.com/patterns/otis-redding.png');
-    "
-  >
+  <body>
     <div id="root"></div>
+    <noscript>
+      <h1>Priyansh Shrivastava</h1>
+      <p>Full-stack developer. Write to <a href="mailto:learn.priyansh@gmail.com">learn.priyansh@gmail.com</a>, or find me on <a href="https://github.com/PriyanshShrivastava">GitHub</a> and <a href="https://www.linkedin.com/in/priyansh-shrivastava-184355145/">LinkedIn</a>.</p>
+    </noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

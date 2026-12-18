@@ -1,17 +1,303 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/* Hallmark · shape: drafting sheet · genre: editorial · theme: custom · job: hire · idea: "a developer's portfolio laid out like a drafting sheet, measured from the database to the pixel" · vibe: "precise, warm paper, quietly technical" · hero: name left-flush between two construction lines, dimension line beneath · nav: running head · footer: colophon · imagery: one real portrait · signature: the hero dimension line that measures database to pixel
+ * axes: type-led, warm paper, hairline rules, one signal colour · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: V, no product screenshots exist yet; carried the page on type and drawn rules instead of mock UI */
+@import "tailwindcss";
 
-button,
-textarea,
-input,
-select,
-a {
-  -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
-  -webkit-tap-highlight-color: transparent;
-  -webkit-user-select: none;
-  -khtml-user-select: none;
-  -moz-user-select: none;
-  -ms-user-select: none;
-  user-select: none;
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Tokens. Every colour and face is declared here; components use the Tailwind names below. */
+:root {
+  /* primitives */
+  --paper: #f2efe6;
+  --paper-raised: #f8f6f0;
+  --ink: #171613;
+  --ink-soft: #625f57;
+  --rule-light: #d6d1c4;
+  --signal-light: #c9411a;
+  --night: #0f0f0d;
+  --night-raised: #171714;
+  --chalk: #e8e4da;
+  --chalk-soft: #97938a;
+  --rule-dark: #383630;
+  --signal-dark: #ff6a3d;
+  --lamp-light: #fdfbf6;
+  --lamp-dark: #221f19;
+
+  /* semantic, light */
+  --bg: var(--paper);
+  --surface: var(--paper-raised);
+  --fg: var(--ink);
+  --muted: var(--ink-soft);
+  --line: var(--rule-light);
+  --accent: var(--signal-light);
+  --grain-opacity: 0.16;
+  --grain-blend: multiply;
+  --lamp: var(--lamp-light);
+}
+.dark {
+  --bg: var(--night);
+  --surface: var(--night-raised);
+  --fg: var(--chalk);
+  --muted: var(--chalk-soft);
+  --line: var(--rule-dark);
+  --accent: var(--signal-dark);
+  --grain-opacity: 0.14;
+  --grain-blend: screen;
+  --lamp: var(--lamp-dark);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Newsreader", ui-serif, Georgia, serif;
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+html {
+  /* Lamp light: a broad, warm wash falling from above the sheet, like a desk lamp. */
+  background: radial-gradient(130% 75% at 50% -15%, var(--lamp) 0%, transparent 60%) fixed, var(--bg);
+  color: var(--fg);
+  color-scheme: dark;
+  scrollbar-color: var(--line) var(--bg);
+  -webkit-font-smoothing: antialiased;
+  scroll-padding-top: 4.5rem;
+}
+html:not(.dark) {
+  color-scheme: light;
+}
+body {
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  caret-color: var(--accent);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  min-width: 0;
+  font-variation-settings: "opsz" 72;
+}
+p {
+  text-wrap: pretty;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  transition: none;
+}
+
+/* A link whose underline draws in from the left on hover. */
+.draw-link {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.draw-link:hover,
+.draw-link:focus-visible {
+  background-size: 100% 1px;
+}
+/* A link that is underlined at rest; the line swaps to the signal colour on hover. */
+.rule-link {
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color 0.25s;
+}
+.rule-link:hover {
+  text-decoration-color: var(--accent);
+}
+
+/* Theme switch (from Miraiko Studio): a pill track and a round knob that slides. */
+.theme-toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  width: 52px;
+  height: 30px;
+  padding: 4px;
+  border: 1px solid var(--muted);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--fg);
+  transition: border-color 0.25s;
+}
+.theme-toggle:hover {
+  border-color: var(--fg);
+}
+.theme-knob {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 1px solid var(--fg);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.theme-toggle[aria-checked="true"] .theme-knob {
+  transform: translateX(22px);
+}
+/* Fingers need about 44px: grow the hit area without moving the layout. */
+@media (pointer: coarse) {
+  .theme-toggle::after {
+    content: "";
+    position: absolute;
+    inset: -8px -4px;
+  }
+}
+
+/* The ink-splash theme change: the new page is revealed through a growing splash. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  mask-image: url("/ink-splash.svg");
+  mask-repeat: no-repeat;
+  mask-size: 0 0;
+}
+
+/*
+ * Form fields are a single hairline. On focus a second line in the signal
+ * colour draws across from the left (the .field-line span under each input).
+ */
+.field {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid color-mix(in oklab, currentColor 30%, transparent);
+  border-radius: 0;
+  background: transparent;
+  padding: 0.6rem 0;
+  font: inherit;
+  color: inherit;
+  outline: none;
+  transition: border-color 0.25s;
+}
+.field::placeholder {
+  color: color-mix(in oklab, currentColor 45%, transparent);
+}
+.field:hover {
+  border-bottom-color: color-mix(in oklab, currentColor 60%, transparent);
+}
+.field-line {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.field:focus-visible + .field-line,
+.field:focus + .field-line {
+  transform: scaleX(1);
+}
+/* Disabled while sending: dashed line, dimmed ink, wait cursor. */
+.field:disabled {
+  color: color-mix(in oklab, currentColor 55%, transparent);
+  border-bottom-style: dashed;
+  cursor: wait;
+}
+select.field {
+  appearance: none;
+  cursor: pointer;
+}
+select.field option {
+  color: var(--fg);
+  background: var(--bg);
+}
+
+/*
+ * Paper grain: a fine fractal-noise fibre laid over the whole sheet, every band
+ * included. Fixed, so it stays still while the page scrolls under it, and
+ * pointer-events none, so it never blocks a click. Multiplied into the paper in
+ * light mode, screened onto the night in dark mode.
+ */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: var(--grain-opacity);
+  mix-blend-mode: var(--grain-blend);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2.4' intercept='-0.7'/%3E%3CfeFuncG type='linear' slope='2.4' intercept='-0.7'/%3E%3CfeFuncB type='linear' slope='2.4' intercept='-0.7'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-size: 240px 240px;
+}
+@media print {
+  body::after {
+    display: none;
+  }
+}
+
+/*
+ * Drafting grid: graph paper behind the drawing. Minor lines every 24px, major
+ * every 120px, in the current text colour so it works on paper and on the
+ * inverted contact band alike. An elliptical mask fades it out before it reaches
+ * the text edges; it fades in once the construction lines have drawn.
+ */
+.drafting-grid {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  --major: color-mix(in oklab, currentColor 15%, transparent);
+  --minor: color-mix(in oklab, currentColor 7%, transparent);
+  background-image:
+    linear-gradient(var(--major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--major) 1px, transparent 1px),
+    linear-gradient(var(--minor) 1px, transparent 1px),
+    linear-gradient(90deg, var(--minor) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+  background-position: center top;
+  mask-image: radial-gradient(var(--grid-reach, ellipse 75% 70% at 35% 45%), black 0%, transparent 78%);
+  animation: grid-in 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.8s both;
+}
+@keyframes grid-in {
+  from { opacity: 0; }
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

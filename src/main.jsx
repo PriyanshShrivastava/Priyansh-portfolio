@@ -1,16 +1,14 @@
-import React from "react";
-import ReactDOM from "react-dom/client";
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import { MotionConfig } from "motion/react";
 import App from "./App";
 import "./index.css";
-import { BrowserRouter } from "react-router-dom";
-import ThemeContext from "./contexts/Themecontext";
 
-ReactDOM.createRoot(document.getElementById("root")).render(
-  <BrowserRouter>
-    <ThemeContext>
-      <React.StrictMode>
-        <App />
-      </React.StrictMode>
-    </ThemeContext>
-  </BrowserRouter>
+createRoot(document.getElementById("root")).render(
+  <StrictMode>
+    {/* "user" turns transform animations off when the OS asks for reduced motion. */}
+    <MotionConfig reducedMotion="user">
+      <App />
+    </MotionConfig>
+  </StrictMode>
 );
