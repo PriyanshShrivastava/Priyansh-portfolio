@@ -2,7 +2,7 @@
 
 Personal site at https://www.priyanshshrivastava.in. A single page: hero, Now building, Career journey, About + skills, Archive, Writing, Contact (with a form).
 
-**Design direction: a drafting sheet.** Warm paper, ink, hairline rules that draw themselves, one signal colour. The signature is the hero dimension line that measures the work from "database" to "pixel". Everything is type and lines; there are no cards, glows, gradients or icon badges.
+**Design direction: a drafting sheet.** Warm paper under a desk-lamp gradient, a fine grain, a drafting grid behind the hero and contact band, ink, hairline rules that draw themselves, one signal colour. The signature is the hero dimension line that measures the work from "database" to "pixel". Everything is type and lines; there are no cards, glows, gradients or icon badges.
 
 ## Stack
 

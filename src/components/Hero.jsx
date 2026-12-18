@@ -50,7 +50,8 @@ const TITLE_BLOCK = [
 export default function Hero() {
   const reduce = useReducedMotion();
   return (
-    <section id="top" aria-labelledby="hero-title" className="flex flex-col pb-16 pt-10 md:min-h-[calc(100svh-4rem)] md:justify-center md:py-12">
+    <section id="top" aria-labelledby="hero-title" className="relative isolate flex flex-col pb-16 pt-10 md:min-h-[calc(100svh-4rem)] md:justify-center md:py-12">
+      <span aria-hidden="true" className="drafting-grid" />
       <Rule onLoad delay={0.1} duration={1.4} />
       <div className="mx-auto grid w-full max-w-6xl gap-6 px-5 md:grid-cols-[minmax(0,1fr)_auto] md:items-end md:px-10">
         <h1 id="hero-title" className="py-6 text-[clamp(3.25rem,10.5vw,9.5rem)] leading-[0.92] tracking-[-0.025em] md:py-8">

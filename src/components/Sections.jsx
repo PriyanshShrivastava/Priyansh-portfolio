@@ -187,7 +187,8 @@ function ContactForm() {
 
 export function Contact() {
   return (
-    <div className="bg-fg text-bg">
+    <div className="relative isolate bg-fg text-bg">
+      <span aria-hidden="true" className="drafting-grid [--grid-reach:ellipse_55%_75%_at_20%_35%]" />
       <section id="contact" aria-labelledby="contact-title" className={`${wrap} pb-20 pt-24 md:pb-28 md:pt-36`}>
         <div className="grid gap-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-20">
           <div>

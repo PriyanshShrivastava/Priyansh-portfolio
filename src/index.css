@@ -20,6 +20,8 @@
   --chalk-soft: #97938a;
   --rule-dark: #383630;
   --signal-dark: #ff6a3d;
+  --lamp-light: #fdfbf6;
+  --lamp-dark: #221f19;
 
   /* semantic, light */
   --bg: var(--paper);
@@ -30,6 +32,7 @@
   --accent: var(--signal-light);
   --grain-opacity: 0.16;
   --grain-blend: multiply;
+  --lamp: var(--lamp-light);
 }
 .dark {
   --bg: var(--night);
@@ -40,6 +43,7 @@
   --accent: var(--signal-dark);
   --grain-opacity: 0.14;
   --grain-blend: screen;
+  --lamp: var(--lamp-dark);
 }
 
 @theme inline {
@@ -58,7 +62,8 @@ body {
   overflow-x: clip;
 }
 html {
-  background: var(--bg);
+  /* Lamp light: a broad, warm wash falling from above the sheet, like a desk lamp. */
+  background: radial-gradient(130% 75% at 50% -15%, var(--lamp) 0%, transparent 60%) fixed, var(--bg);
   color: var(--fg);
   color-scheme: dark;
   scrollbar-color: var(--line) var(--bg);
@@ -249,6 +254,33 @@ body::after {
   body::after {
     display: none;
   }
+}
+
+/*
+ * Drafting grid: graph paper behind the drawing. Minor lines every 24px, major
+ * every 120px, in the current text colour so it works on paper and on the
+ * inverted contact band alike. An elliptical mask fades it out before it reaches
+ * the text edges; it fades in once the construction lines have drawn.
+ */
+.drafting-grid {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  --major: color-mix(in oklab, currentColor 15%, transparent);
+  --minor: color-mix(in oklab, currentColor 7%, transparent);
+  background-image:
+    linear-gradient(var(--major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--major) 1px, transparent 1px),
+    linear-gradient(var(--minor) 1px, transparent 1px),
+    linear-gradient(90deg, var(--minor) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+  background-position: center top;
+  mask-image: radial-gradient(var(--grid-reach, ellipse 75% 70% at 35% 45%), black 0%, transparent 78%);
+  animation: grid-in 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.8s both;
+}
+@keyframes grid-in {
+  from { opacity: 0; }
 }
 
 /* Lenis */
