@@ -5,43 +5,60 @@ import { Rule } from "./ui";
 
 const STATUS = { building: "Building", live: "Live", experiment: "Experiment" };
 
+const SLIDE = "transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]";
+
 function Row({ project, index }) {
   const href = project.live || project.github;
+  const links = [
+    project.live && { label: "Visit site", href: project.live },
+    project.github && { label: "Source", href: project.github },
+  ].filter(Boolean);
+
   return (
-    <li className="group relative">
+    <li className="group relative py-10 md:py-14">
       <Rule delay={0.04 * (index % 4)} />
       {/* The hover line: draws across the row's top edge in the signal colour. */}
       <span aria-hidden="true" className="absolute inset-x-0 top-0 h-px origin-left scale-x-0 bg-accent transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100" />
-      <div className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-4 gap-y-3 py-7 md:grid-cols-[3rem_minmax(0,1fr)_9rem] md:py-9">
-        <span className="pt-2 text-sm tabular-nums text-muted">{String(index + 1).padStart(2, "0")}</span>
-        <div className="min-w-0">
-          <h3 className="text-[clamp(2rem,4vw,3rem)] leading-none tracking-[-0.015em] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-2">
-            {href ? (
-              <a href={href} target="_blank" rel="noreferrer" className="draw-link">{project.name}</a>
-            ) : (
-              project.name
-            )}
-          </h3>
-          <p className="mt-4 max-w-[54ch] text-muted">{project.description}</p>
-          {project.note && (
-            <p className="mt-4 flex items-center gap-3 font-display text-lg italic">
-              {/* A short rule leads the note and stretches when the row is hovered. */}
-              <span aria-hidden="true" className="h-px w-5 shrink-0 origin-left bg-accent transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-[2.2]" />
-              <span className="min-w-0 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-4">{project.note}</span>
-            </p>
-          )}
-          <p className="mt-4 text-sm text-muted">{project.stack.join(", ")}</p>
-        </div>
-        <p className="col-start-2 text-sm md:col-start-auto md:pt-3 md:text-right">
-          {STATUS[project.status]}
-          {project.github && project.live && (
-            <>
-              <br />
-              <a href={project.github} target="_blank" rel="noreferrer" className="rule-link text-muted">Source</a>
-            </>
-          )}
+
+      <p className="flex items-baseline justify-between gap-4 text-sm text-muted">
+        <span className="tabular-nums">{String(index + 1).padStart(2, "0")}</span>
+        <span className={project.status === "live" ? "text-fg" : undefined}>{STATUS[project.status]}</span>
+      </p>
+
+      <h3 className={`mt-4 text-[clamp(2.5rem,6vw,3.75rem)] leading-[0.95] tracking-[-0.02em] ${SLIDE} group-hover:translate-x-2`}>
+        {href ? (
+          <a href={href} target="_blank" rel="noreferrer" className="draw-link">{project.name}</a>
+        ) : (
+          project.name
+        )}
+      </h3>
+
+      <p className="mt-5 max-w-[30ch] text-xl leading-snug md:text-2xl">{project.tagline}</p>
+      <p className="mt-3 max-w-[52ch] leading-relaxed text-muted">{project.description}</p>
+
+      {project.note && (
+        <p className="mt-6 flex items-center gap-3 font-display text-lg italic">
+          {/* A short rule leads the note and stretches when the row is hovered. */}
+          <span aria-hidden="true" className={`h-px w-5 shrink-0 origin-left bg-accent ${SLIDE} group-hover:scale-x-[2.2]`} />
+          <span className={`min-w-0 ${SLIDE} group-hover:translate-x-4`}>{project.note}</span>
         </p>
-      </div>
+      )}
+
+      {/* The spec: a small title block, the same drawing convention as the hero's. */}
+      <dl className="mt-8 grid max-w-xl grid-cols-[5.5rem_minmax(0,1fr)] border border-line text-sm">
+        <dt className="border-b border-r border-line px-3 py-2.5 text-muted">Stack</dt>
+        <dd className={`px-3 py-2.5 ${links.length ? "border-b border-line" : ""}`}>{project.stack.join(", ")}</dd>
+        {links.length > 0 && (
+          <>
+            <dt className="border-r border-line px-3 py-2.5 text-muted">Links</dt>
+            <dd className="flex flex-wrap gap-x-5 px-3 py-2.5">
+              {links.map((l) => (
+                <a key={l.label} href={l.href} target="_blank" rel="noreferrer" className="rule-link">{l.label}</a>
+              ))}
+            </dd>
+          </>
+        )}
+      </dl>
     </li>
   );
 }

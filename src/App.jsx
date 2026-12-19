@@ -17,8 +17,9 @@ const LINKS = [
 
 // A running head, like the top margin of a drawing sheet: the name, the sections, the theme.
 function RunningHead() {
+  // The safe-area padding carries the header up behind the phone's status bar, so nothing scrolls into that strip.
   return (
-    <header className="sticky top-0 z-40 bg-bg/85 backdrop-blur-md">
+    <header className="sticky top-0 z-40 bg-bg/90 pt-[env(safe-area-inset-top)] backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 text-sm md:px-10">
       <a href="#top" className="font-medium">
         <span className="sm:hidden">Priyansh</span>

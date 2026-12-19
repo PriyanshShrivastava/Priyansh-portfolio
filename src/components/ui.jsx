@@ -1,4 +1,4 @@
-import { useSyncExternalStore } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { Moon, Sun } from "lucide-react";
 
@@ -40,6 +40,10 @@ const watchTheme = (onChange) => {
  */
 export function ThemeToggle() {
   const dark = useSyncExternalStore(watchTheme, readDark);
+  // Keep the browser's own bar (status bar, tab strip) the colour of the page in either theme.
+  useEffect(() => {
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", getComputedStyle(document.documentElement).getPropertyValue("--bg").trim());
+  }, [dark]);
 
   const toggle = (e) => {
     const apply = () => {

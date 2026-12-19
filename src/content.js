@@ -25,48 +25,45 @@ export const SOCIALS = [
 export const NOW_BUILDING = [
   {
     name: "Traqco",
+    tagline: "A personal finance app for India that you can talk to.",
     description:
-      "A personal finance app for India that you can talk to. Log spending by voice, scan a receipt instead of typing it, and ask Niti, the built-in assistant, where this month’s salary went.",
+      "Log spending by voice, scan a receipt instead of typing it, and ask Niti, the built-in assistant, where this month’s salary went.",
     note: "Niti usually knows. That’s the uncomfortable part.",
     stack: ["Expo", "React Native", "NestJS", "PostgreSQL", "Clerk"],
     status: "building",
   },
   {
     name: "ReelJar",
+    tagline: "Your saved reels, finally put to use.",
     description:
-      "Share a reel from Instagram or YouTube and get a tidy card back in seconds. Search your whole library, ask it questions, and turn a month of saves into a day plan with a map route.",
+      "Share a reel from Instagram or YouTube and get a tidy card back in seconds. Search the whole library, ask it questions, and turn a month of saves into a day plan with a map route.",
     note: "For everyone with 400 saved cafés and zero plans.",
     stack: ["PWA", "AI", "Telegram bot", "Google Maps"],
     status: "building",
   },
   {
     name: "Miraiko Studio",
+    tagline: "The design and engineering studio I founded and run as CTO.",
     description:
-      "The design and engineering studio I founded and run as CTO. We build websites and products for founders, and our own site is static-first on Cloudflare Workers with a Remotion showreel.",
+      "We build websites and products for founders. Our own site is static-first on Cloudflare Workers, with a Remotion showreel.",
     note: "Where client work gets the same care as my own.",
     stack: ["Next.js 16", "React 19", "Motion", "Cloudflare"],
     status: "building",
   },
   {
     name: "ThikanaIQ",
+    tagline: "Rental-market intelligence for Bangalore.",
     description:
-      "Rental-market intelligence for Bangalore. A Python scraper feeds listings into PostGIS, and a Next.js front end turns them into map search and fair-price insight.",
+      "A Python scraper feeds listings into PostGIS, and a Next.js front end turns them into map search and fair-price insight.",
     note: "Because every broker says the rent is “market rate”.",
     stack: ["Next.js", "NestJS", "PostGIS", "Prisma", "Playwright"],
     status: "building",
   },
   {
-    name: "Pragati",
-    description:
-      "An AI compliance platform for Indian income tax. Upload a notice and Disha, its assistant, explains what it means, how urgent it is, and drafts the formal reply in English or Hindi.",
-    note: "Turns “Section 143(2)” into a plain sentence.",
-    stack: ["AI", "React", "Python"],
-    status: "building",
-  },
-  {
     name: "MDR-ama",
+    tagline: "One UPI payment, split across several payers.",
     description:
-      "A guided builder for splitting one UPI payment across several payers. It encodes the session, hands out a QR, and tracks what each person says they paid.",
+      "A guided builder that encodes the session, hands out a QR, and tracks what each person says they paid.",
     note: "The group-dinner bill, finally solved by software.",
     stack: ["Next.js", "UPI", "QR"],
     status: "building",
@@ -74,8 +71,9 @@ export const NOW_BUILDING = [
   },
   {
     name: "Happy Cubes",
+    tagline: "A storefront for fresh homemade paneer in Vizag.",
     description:
-      "A storefront for fresh homemade paneer in Vizag. Orders go out through WhatsApp, the way the customers already shop, with a small Supabase admin behind it.",
+      "Orders go out through WhatsApp, the way the customers already shop, with a small Supabase admin behind it.",
     note: "My most delicious deployment to date.",
     stack: ["React", "Vite", "Motion", "Supabase"],
     status: "live",
@@ -83,18 +81,11 @@ export const NOW_BUILDING = [
   },
   {
     name: "Browser GPU AI",
+    tagline: "AI models running in the browser, on WebGPU.",
     description:
-      "A talk and live demo that runs AI models directly in the browser on WebGPU, with no server in the loop and no data leaving the laptop.",
+      "A talk and live demo with no server in the loop and no data leaving the laptop.",
     note: "Your browser has a GPU, and it’s bored.",
     stack: ["WebGPU", "JavaScript"],
-    status: "experiment",
-  },
-  {
-    name: "Design to Code",
-    description:
-      "An early experiment in turning design files into clean, production-ready front-end components, without the usual div soup.",
-    note: "Still on the drawing board, fittingly.",
-    stack: ["AI", "React"],
     status: "experiment",
   },
 ];
